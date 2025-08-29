@@ -28,6 +28,7 @@ var computerScore = 0;
 // function to play a round
 function playRound(humanChoice,computerChoice) {
     humanChoice = humanChoice.toLowerCase();
+    console.log(`Computer chose ${computerChoice}.`)
     if ((humanChoice == "rock" && computerChoice == "scissors") || (humanChoice == "paper" && computerChoice == "rock")
         || (humanChoice == "scissors" && computerChoice == "paper")) {
             console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
