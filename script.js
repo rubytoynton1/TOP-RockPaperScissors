@@ -20,23 +20,43 @@ function getComputerChoice() {
 var humanScore = 0;
 var computerScore = 0;
 
+const results = document.querySelector(".results")
+
+
 // function to play a round
 function playRound(humanChoice,computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
-    console.log(`Computer chose ${computerChoice}.`)
+    document.getElementById("computerChoice").textContent = (`Computer chose ${computerChoice}.`);
     if ((humanChoice == "rock" && computerChoice == "scissors") || (humanChoice == "paper" && computerChoice == "rock")
         || (humanChoice == "scissors" && computerChoice == "paper")) {
-            console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
-            return "win"
+            document.getElementById("roundResult").textContent = (`You win! ${humanChoice} beats ${computerChoice}!`);
+            humanScore ++;
     } else if ((computerChoice == "rock" && humanChoice == "scissors") || (computerChoice == "paper" && humanChoice == "rock")
         || (computerChoice == "scissors" && humanChoice == "paper")) {
-            console.log(`You lose :( ${computerChoice} beats ${humanChoice}`);
-            return "lose"
+            document.getElementById("roundResult").textContent = (`You lose :( ${computerChoice} beats ${humanChoice}`);
+            computerScore ++;
     } else if ((computerChoice == humanChoice)){
-            console.log("It's a tie!!");
-            return "tie"
+            document.getElementById("roundResult").textContent = ("It's a tie!!");
         }
+    document.getElementById("scoreCount").textContent = (`Current score: Player: ${humanScore} Computer: ${computerScore}`);
+    if ((humanScore == 5) || (computerScore == 5)) roundEnd();
 }
+
+function roundEnd() {
+    if (humanScore == 5) {
+        document.getElementById("gameResult").textContent = "You win the game!"
+    }
+
+    else if (computerScore == 5) {
+        document.getElementById("gameResult").textContent = "You lose the game"
+    }
+    else {
+        document.getElementById("gameResult").textContent = "ERROR"
+    }
+    humanScore = 0;
+    computerScore = 0;
+    document.getElementById("scoreCount").textContent = (`Current score: Player: ${humanScore} Computer: ${computerScore}`);
+}
+
 
 let rockbutton = document.querySelector('#rbutton');
 rockbutton.addEventListener("click", () => {
@@ -61,7 +81,7 @@ scissorsbutton.addEventListener("click", () => {
 // function to play the whole game
 function playGame() {
     for (let x=0; x<5; x++) {
-        var result = playRound(getHumanChoice(),getComputerChoice());
+        var result = playRound(,getComputerChoice());
         switch (result) {
             case "win":
                 humanScore++;
@@ -70,7 +90,7 @@ function playGame() {
                 computerScore++;
                 break;
         }
-        console.log(`Current score: Player: ${humanScore} Computer: ${computerScore}`)
+        document.getElementById("scoreCount").textContent = (`Current score: Player: ${humanScore} Computer: ${computerScore}`);
     }
     if (humanScore > computerScore){
         return (`Game over! You win :)`)
@@ -81,5 +101,5 @@ function playGame() {
     }
 }
 
-console.log(playGame());
+document.getElementById("gameResult").textContent = (playGame());
 */
