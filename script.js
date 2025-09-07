@@ -16,11 +16,6 @@ function getComputerChoice() {
     }
 }
 
-// fuction to get the player choice
-function getHumanChoice() {
-    return prompt("Please choose rock, paper or scissors");
-}
-
 // declaring scores
 var humanScore = 0;
 var computerScore = 0;
@@ -43,6 +38,26 @@ function playRound(humanChoice,computerChoice) {
         }
 }
 
+let rockbutton = document.querySelector('#rbutton');
+rockbutton.addEventListener("click", () => {
+    console.log("rclick");
+    playRound("rock",getComputerChoice());
+})
+
+let paperbutton = document.querySelector('#pbutton');
+paperbutton.addEventListener("click", () => {
+    console.log("pclick");
+    playRound("paper",getComputerChoice()); 
+})
+
+let scissorsbutton = document.querySelector('#sbutton');
+scissorsbutton.addEventListener("click", () => {
+    console.log("s click");
+    playRound("scissors",getComputerChoice());
+})
+
+
+/*
 // function to play the whole game
 function playGame() {
     for (let x=0; x<5; x++) {
@@ -67,3 +82,4 @@ function playGame() {
 }
 
 console.log(playGame());
+*/
